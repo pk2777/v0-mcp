@@ -33,7 +33,7 @@ export const config: AppConfig = {
   v0: {
     apiKey: getRequiredEnv('V0_API_KEY'),
     baseUrl: getOptionalEnv('V0_BASE_URL', 'https://api.v0.dev/v1'),
-    defaultModel: (getOptionalEnv('V0_DEFAULT_MODEL', 'v0-1.5-md') as V0Model),
+    defaultModel: (getOptionalEnv('V0_DEFAULT_MODEL', 'v0-mini') as V0Model),
     timeout: parseInt(getOptionalEnv('V0_TIMEOUT', '60000'), 10),
   },
   mcp: {

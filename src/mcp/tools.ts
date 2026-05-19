@@ -272,7 +272,7 @@ export class V0Tools {
       // Test v0 API connectivity with a simple prompt
       const testResult = await this.v0Service.generateUI(
         'Generate a simple hello world div',
-        'v0-1.5-md',
+        'v0-mini',
         false
       );
 

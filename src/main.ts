@@ -164,7 +164,11 @@ async function main(): Promise<void> {
 }
 
 // Start the server if this file is executed directly
-if (import.meta.url === `file://${process.argv[1]}`) {
+// (Windows-compatible check: use pathToFileURL to handle backslash paths)
+import { pathToFileURL } from 'url';
+const isDirectRun = import.meta.url === pathToFileURL(process.argv[1]).href
+  || import.meta.url === `file://${process.argv[1]}`;
+if (isDirectRun) {
   main().catch((error) => {
     console.error('❌ Fatal error:', error);
     process.exit(1);
